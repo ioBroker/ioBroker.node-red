@@ -36,6 +36,9 @@ Instantiate the server with Node-RED
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Contains the changes of 7.1.1, which was not published
+
 ### 7.1.1 (2026-12-11)
 * (@GermanBluefox) Added an upgrade message for users coming from 6.x (#687)
 * (@GermanBluefox) admin shows where the flows use states (message `getStateUsages`)

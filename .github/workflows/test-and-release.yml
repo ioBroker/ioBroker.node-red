@@ -49,6 +49,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
           os: ${{ matrix.os }}
           build: 'true'
+          # a dependency of Node-RED (@rowanmanning/feed-parser) does not list Node.js 26 in its engines yet
+          engine-strict: 'false'
           install-command: 'npm run npm'
           extra-tests: npm run test
 
