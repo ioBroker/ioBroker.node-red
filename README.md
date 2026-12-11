@@ -36,7 +36,7 @@ Instantiate the server with Node-RED
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.1.1 (2026-12-11)
 * (@GermanBluefox) Added an upgrade message for users coming from 6.x (#687)
 * (@GermanBluefox) admin shows where the flows use states (message `getStateUsages`)
 
@@ -61,11 +61,6 @@ Instantiate the server with Node-RED
 ### 6.0.7 (2025-03-24)
 -   (@GermanBluefox) Replace Select-ID dialog with a library
 -   (@GermanBluefox) Packages were updated
-
-### 6.0.5 (2024-12-30)
-
--   (@GermanBluefox) Restart node-red if admin settings changed
--   (@GermanBluefox) Node-red updated to 4.0.8
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "node-red",
-    "version": "7.1.0",
+    "version": "7.1.1",
     "titleLang": {
       "en": "Node-RED",
       "de": "Node-RED",
@@ -16,6 +16,19 @@
       "zh-cn": "Node-RED"
     },
     "news": {
+      "7.1.1": {
+        "en": "Added an upgrade message for users coming from 6.x (#687)\nadmin shows where the flows use states (message `getStateUsages`)",
+        "de": "Upgrade-Meldung für Nutzer ab 6.x hinzugefügt (#687)\nAdmin zeigt, wo die Flows Status verwenden (Meldung `getStateUsages`)",
+        "ru": "Добавлено сообщение об обновлении для пользователей, вышедших из версии 6.x (#687)\nadmin показывает, где потоки используют состояния (сообщение `getStateUsages`)",
+        "pt": "Adicionado um upgrade para usuários do 6.x (#687)\nadmin mostra onde os fluxos usam estados (getStateUsages`)",
+        "nl": "Een upgradebericht toegevoegd voor gebruikers van 6.x (#687)\nadmin laat zien waar de stromen statussen gebruiken (bericht `GetStateUsAges`)",
+        "fr": "Ajout d'un message de mise à jour pour les utilisateurs de 6.x (#687)\nadmin indique les états des flux (message « GetStateUsages »)",
+        "it": "Aggiunto un upgrade per gli utenti da 6.x (#687)\nadmin mostra dove usano gli stati dei flussi (getStateUsages`)",
+        "es": "Ha añadido un mensaje de mejora para los usuarios de 6.x (#687)\nadmin muestra dónde usan estados los flujos (mensaje `GetStateUsages`)",
+        "pl": "Dodano komunikat o aktualizacji dla użytkowników pochodzących z 6.x (#687)\nadmin pokazuje, gdzie przepływy używają stanów (komunikat `GetStateUsages`)",
+        "uk": "Додано повідомлення про оновлення для користувачів, які приходять з 6.x (#687)\nадміністратор показує, де потоки використовують стани (повідомлення `getStateUsages`)",
+        "zh-cn": "为来自 6.x 的用户添加了升级消息 (#687)\n管理员显示流程在哪里使用状态（消息 `getStateUsages`）"
+      },
       "7.1.0": {
         "en": "The tab in admin runs through the port of admin\nThe port Node-RED really listens on is reported to the registry of used resources of js-controller 8\nRemoved `prepare` script\nThe monaco code editor uses the theme of the selected editor theme\nWildcards are allowed in the adapter instance of `ioBroker in` and `ioBroker list` nodes, e.g. `hm-rpc.*.ABC.1.STATE`",
         "de": "Der Tab in Admin läuft über den Port Admin\nDer Port, den Node-RED wirklich abhört, wird im Ressourcenregister von JS-Controller 8 gemeldet\nSkript `Prepare` entfernt\nDer Code-Editor von Monaco verwendet das gewählte Editor-Thema\nPlatzhalter sind in Adapterinstanzen der Knoten `ioBroker in` und `ioBroker List` erlaubt, z. B. `HM-RPC.*.abc.1.state`",
@@ -93,19 +106,6 @@
         "pl": "Aktualizuj node- czerwony do 3.1.9, aby naprawić wykonanie w oknach\nPrzywróć zachowanie logarytmu do 5.0.x",
         "uk": "Оновлення вузла до 3.1.9 для фіксації виконання на вікнах\nВідновлення логінної поведінки, як це було до 5.0.x",
         "zh-cn": "将节点红更新到3.1.9, 以固定窗口上的执行\n恢复到5. 0.x的日志行为"
-      },
-      "5.2.0": {
-        "en": "Added persistence of context data (filesystem)",
-        "de": "Beharrlichkeit von Kontextdaten (Dateisystem) hinzugefügt",
-        "ru": "Добавлена стойкость контекстных данных (файловая система)",
-        "pt": "Adicionado persistência de dados de contexto (sistema de arquivos)",
-        "nl": "Toegevoegd persistentie van contextgegevens (bestandssysteem)",
-        "fr": "Ajout de la persistance des données contextuelles (fichier)",
-        "it": "Persistenza aggiuntiva dei dati contestuali (filesystem)",
-        "es": "Mayor persistencia de datos de contexto (sistema de ficheros)",
-        "pl": "Dodano trwałość danych kontekstowych (system plików)",
-        "uk": "Додано персистентність контекстних даних ( файлова система)",
-        "zh-cn": "添加上下文数据的持久性( 文件系统)"
       }
     },
     "desc": {

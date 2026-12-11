@@ -1,4 +1,9 @@
 # Older changes
+## 6.0.5 (2024-12-30)
+
+-   (@GermanBluefox) Restart node-red if admin settings changed
+-   (@GermanBluefox) Node-red updated to 4.0.8
+
 ## 6.0.1 (2024-09-30)
 
 -   (@GermanBluefox) Corrected the case if `envVars` settings is undefined
