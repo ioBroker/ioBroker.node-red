@@ -1,4 +1,8 @@
 # Older changes
+## 6.0.7 (2025-03-24)
+-   (@GermanBluefox) Replace Select-ID dialog with a library
+-   (@GermanBluefox) Packages were updated
+
 ## 6.0.5 (2024-12-30)
 
 -   (@GermanBluefox) Restart node-red if admin settings changed

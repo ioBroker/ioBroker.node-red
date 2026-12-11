@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "node-red",
-    "version": "7.1.1",
+    "version": "7.1.2",
     "titleLang": {
       "en": "Node-RED",
       "de": "Node-RED",
@@ -16,6 +16,19 @@
       "zh-cn": "Node-RED"
     },
     "news": {
+      "7.1.2": {
+        "en": "Contains the changes of 7.1.1, which was not published",
+        "de": "Enthält Änderungen von 7.1.1, nicht veröffentlicht",
+        "ru": "Содержит изменения раздела 7.1.1, который не был опубликован",
+        "pt": "Contém as mudanças da 7.1.1, que não foi publicada",
+        "nl": "Bevat de wijzigingen van 7.1.1, dat niet werd gepubliceerd",
+        "fr": "Contient les modifications du 7.1.1, qui n'a pas été publié",
+        "it": "Contiene le modifiche della 7.1.1, non pubblicata",
+        "es": "Contiene los cambios de la 7.1.1, que no se publicó",
+        "pl": "Zawiera zmiany w wersji 7.1.1, która nie została opublikowana",
+        "uk": "Містить зміни 7.1.1, які не були опубліковані",
+        "zh-cn": "包含 7.1.1 的更改，但尚未发布"
+      },
       "7.1.1": {
         "en": "Added an upgrade message for users coming from 6.x (#687)\nadmin shows where the flows use states (message `getStateUsages`)",
         "de": "Upgrade-Meldung für Nutzer ab 6.x hinzugefügt (#687)\nAdmin zeigt, wo die Flows Status verwenden (Meldung `getStateUsages`)",
@@ -93,19 +106,6 @@
         "pl": "Naprawiono przypadek, jeśli ustawienia 'envVars' są niezdefiniowane\nUżywany common '@ iobroker / eslint- configt'\nNode- red zaktualizowany do 4.0.3",
         "uk": "Виправлено випадок, якщо налаштування `envVars` не визначено\n`@iobroker/eslint-config``\nNode-red оновлено до 4.0.3",
         "zh-cn": "如果“ envVars” 设置未定义, 则更正了案件\n常用的 io 经纪人/slint-config '\n节点红色更新为4.0.3"
-      },
-      "5.2.1": {
-        "en": "Update node-red to 3.1.9 to fix execution on windows\nRestore log behavior as it was in till 5.0.x",
-        "de": "Aktualisieren von node-red auf 3.1.9, um die Ausführung auf Windows zu beheben\nLog-Verhalten wiederherzustellen, wie es bis 5.0.x war",
-        "ru": "Обновить узел до 3.1.9 для фиксации выполнения на окнах\nВосстановить поведение журнала, как это было до 5.0.x",
-        "pt": "Atualizar node-red para 3.1.9 para corrigir a execução no Windows\nRestaurar o comportamento do log como foi em até 5.0.x",
-        "nl": "Node-rood bijwerken naar 3.1.9 om de uitvoering op vensters te herstellen\nLoggedrag herstellen zoals het was tot 5.0.x",
-        "fr": "Mettre à jour nœud rouge à 3.1.9 pour fixer l'exécution sur les fenêtres\nRestaurer le comportement du journal tel qu'il était jusqu'à 5.0.x",
-        "it": "Aggiornare il nodo-rosso a 3.1.9 per correggere l'esecuzione su finestre\nRipristinare il comportamento del registro come era in fino a 5.0.x",
-        "es": "Actualizar node-red a 3.1.9 para arreglar la ejecución en ventanas\nRestaurar el comportamiento de registro como estaba en hasta 5.0.x",
-        "pl": "Aktualizuj node- czerwony do 3.1.9, aby naprawić wykonanie w oknach\nPrzywróć zachowanie logarytmu do 5.0.x",
-        "uk": "Оновлення вузла до 3.1.9 для фіксації виконання на вікнах\nВідновлення логінної поведінки, як це було до 5.0.x",
-        "zh-cn": "将节点红更新到3.1.9, 以固定窗口上的执行\n恢复到5. 0.x的日志行为"
       }
     },
     "desc": {

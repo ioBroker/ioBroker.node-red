@@ -36,7 +36,7 @@ Instantiate the server with Node-RED
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.1.2 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 7.1.1, which was not published
 
 ### 7.1.1 (2026-12-11)
@@ -60,10 +60,6 @@ Instantiate the server with Node-RED
 
 ### 6.0.8 (2025-03-24)
 -   (@GermanBluefox) Do not try to connect to unsecure admin from secure page and vice versa
-
-### 6.0.7 (2025-03-24)
--   (@GermanBluefox) Replace Select-ID dialog with a library
--   (@GermanBluefox) Packages were updated
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
