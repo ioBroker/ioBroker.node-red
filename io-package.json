@@ -134,6 +134,9 @@
     "mode": "daemon",
     "nogit": true,
     "messagebox": true,
+    "supportedMessages": {
+      "stateUsages": true
+    },
     "loglevel": "info",
     "icon": "node-red.png",
     "keywords": [

@@ -79,9 +79,10 @@
     "settings.js"
   ],
   "scripts": {
+    "test:unit": "node --test test/testStateUsages.js",
     "test:package": "mocha test/package --exit",
     "test:integration": "mocha test/integration --exit",
-    "test": "npm run test:integration && npm run test:package",
+    "test": "npm run test:unit && npm run test:integration && npm run test:package",
     "check": "tsc --noEmit -p tsconfig.check.json",
     "build": "tsc -p tsconfig.build.json && node tasks",
     "lint": "eslint -c eslint.config.mjs",

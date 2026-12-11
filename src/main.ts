@@ -13,6 +13,7 @@ import { join, normalize } from 'node:path';
 import { exec, spawn, type ChildProcess } from 'node:child_process';
 import Notify from 'fs.notify';
 import { hashSync } from 'bcrypt';
+import { collectStateUsages, FlowsUsageCache, type StateUsagesAnswer } from './lib/stateUsages';
 
 /** Root directory of the adapter. The compiled sources are located in `<adapterRootDir>/build` */
 const adapterRootDir = normalize(`${__dirname}/..`);
@@ -124,6 +125,9 @@ class NodeRed extends Adapter {
     private reportedPort: UsedTcpPort | null = null;
     /** Register and free go to the host one after another, so a free cannot overtake the register it undoes */
     private usedResourcesQueue: Promise<void> = Promise.resolve();
+
+    /** What `getStateUsages` found in the flows file; analyzed again only after the file changed */
+    private readonly usageCache = new FlowsUsageCache();
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -899,7 +903,40 @@ class NodeRed extends Adapter {
                 case 'stopInstance':
                     this.unloadRed();
                     break;
+
+                case 'getStateUsages':
+                    // admin asks where the flows use states (common.supportedMessages.stateUsages): without ids for
+                    // all of them whenever its object browser opens, so the flows are analyzed only after they changed
+                    if (msg.callback) {
+                        void this.getStateUsages(msg.message).then(answer =>
+                            this.sendTo(msg.from, msg.command, answer, msg.callback),
+                        );
+                    }
+                    break;
             }
+        }
+    }
+
+    /**
+     * Where the flows use states and objects, the answer to `getStateUsages`. The source is the flows file that the
+     * running Node-RED reads and writes, the same one that is copied into the object `flows`.
+     *
+     * @param message `{ids?, lang?}`: only the usages of these IDs; the language of the places
+     */
+    async getStateUsages(message: unknown): Promise<StateUsagesAnswer> {
+        const { ids, lang } = (message && typeof message === 'object' ? message : {}) as Record<string, unknown>;
+        try {
+            const usages = collectStateUsages({
+                usages: await this.usageCache.get(join(this.userDataDir, 'flows.json'), this.namespace),
+                namespace: this.namespace,
+                ids: Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string' && !!id) : undefined,
+                lang: typeof lang === 'string' && lang ? (lang as ioBroker.Languages) : undefined,
+            });
+            return { version: 1, usages };
+        } catch (e) {
+            const error = e instanceof Error ? e.message : String(e);
+            this.log.warn(`Cannot collect the state usages of the flows: ${error}`);
+            return { version: 1, usages: [], error };
         }
     }
 

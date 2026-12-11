@@ -38,6 +38,7 @@ Instantiate the server with Node-RED
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Added an upgrade message for users coming from 6.x (#687)
+* (@GermanBluefox) admin shows where the flows use states (message `getStateUsages`)
 
 ### 7.1.0 (2026-10-19)
 * (@GermanBluefox) The tab in admin runs through the port of admin
