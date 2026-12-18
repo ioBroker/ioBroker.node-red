@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "node-red",
-    "version": "7.1.2",
+    "version": "7.1.3",
     "titleLang": {
       "en": "Node-RED",
       "de": "Node-RED",
@@ -16,6 +16,19 @@
       "zh-cn": "Node-RED"
     },
     "news": {
+      "7.1.3": {
+        "en": "With the projects feature, admin shows the state usages of the flows of the active project",
+        "de": "In der Projektfunktion zeigt Admin den Status der Flows des aktiven Projekts",
+        "ru": "С помощью функции «Проекты» администратор показывает состояние использования потоков активного проекта",
+        "pt": "Com o recurso de projetos, admin mostra o estado de uso dos fluxos do projeto ativo",
+        "nl": "Met de projectfunctie toont de admin het gebruik door de staat van de stromen van het actieve project",
+        "fr": "Avec la fonction Projets, l'administrateur affiche l'état des usages des flux du projet actif",
+        "it": "Con la funzione progetti, admin mostra gli usi dei flussi del progetto attivo",
+        "es": "Con la función de proyectos, admin muestra el estado de uso de los flujos del proyecto activo",
+        "pl": "Dzięki funkcji projektów administrator wyświetla stan wykorzystania przepływów aktywnego projektu",
+        "uk": "За допомогою функції проектів адміністратор показує стан використання потоків активного проекту",
+        "zh-cn": "使用项目功能，管理员可以显示活动项目流程的状态使用情况"
+      },
       "7.1.2": {
         "en": "Contains the changes of 7.1.1, which was not published",
         "de": "Enthält Änderungen von 7.1.1, nicht veröffentlicht",
@@ -93,19 +106,6 @@
         "pl": "Uruchom node- red jeśli ustawienia admin zmienione\nNode- czerwony zaktualizowany do 4.0.8",
         "uk": "Перезавантажити вузол-червоний, якщо зміни налаштувань адміністратора\nNode-red оновлено до 4.0.8",
         "zh-cn": "如果管理员设置改变, 重新启动节点红\n节点红色更新为4.0.8"
-      },
-      "6.0.1": {
-        "en": "Corrected the case if `envVars` settings is undefined\nUsed common `@iobroker/eslint-config`\nNode-red updated to 4.0.3",
-        "de": "Berichtigt den Fall, wenn `envVars` Einstellungen undefiniert sind\nGebräuchlich `@iobroker/eslint-config``\nNode-red aktualisiert auf 4.0.3",
-        "ru": "Исправлено случае, если настройки \"envVars\" не определены\nИспользованный общий `@iobroker/eslint-config`\n4.0.3",
-        "pt": "Corrigido o caso se as configurações do `envVars` não forem definidas\nUsado comum `@iobroker/eslint-config`\nNode-red atualizado para 4.0.3",
-        "nl": "Gecorrigeerd als de instellingen van \"EnvVars\" ongedefinieerd zijn\nGebruikte veelgebruikte \nNode-rood bijgewerkt naar 4.0.3",
-        "fr": "Correction du cas si les paramètres `envVars` ne sont pas définis\nUtilisé `@iobroker/eslint-config`\nNode-red mis à jour à 4.0.3",
-        "it": "Corretto il caso se le impostazioni `envVars` non sono definite\nUsato comune `@iobroker/eslint-config`\nNodo-rosso aggiornato a 4.0.3",
-        "es": "Corregido el caso si la configuración de 'envVars' no está definida\nUsado común `@iobroker/eslint-config`\nNodo-red actualizado a 4.0.3",
-        "pl": "Naprawiono przypadek, jeśli ustawienia 'envVars' są niezdefiniowane\nUżywany common '@ iobroker / eslint- configt'\nNode- red zaktualizowany do 4.0.3",
-        "uk": "Виправлено випадок, якщо налаштування `envVars` не визначено\n`@iobroker/eslint-config``\nNode-red оновлено до 4.0.3",
-        "zh-cn": "如果“ envVars” 设置未定义, 则更正了案件\n常用的 io 经纪人/slint-config '\n节点红色更新为4.0.3"
       }
     },
     "desc": {
