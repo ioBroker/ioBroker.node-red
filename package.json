@@ -44,7 +44,7 @@
     "node-red-contrib-aggregator": "^2.0.0",
     "node-red-contrib-polymer": "^0.0.22",
     "node-red-dashboard": "^3.6.6",
-    "node-red-node-email": "^5.2.5",
+    "node-red-node-email": "^5.4.1",
     "node-red-node-feedparser": "^1.0.7",
     "node-red-node-sentiment": "^0.1.6",
     "node-red-node-twitter": "^1.2.0"
