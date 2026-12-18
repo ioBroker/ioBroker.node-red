@@ -13,7 +13,7 @@ import { join, normalize } from 'node:path';
 import { exec, spawn, type ChildProcess } from 'node:child_process';
 import Notify from 'fs.notify';
 import { hashSync } from 'bcrypt';
-import { collectStateUsages, FlowsUsageCache, type StateUsagesAnswer } from './lib/stateUsages';
+import { collectStateUsages, FlowsUsageCache, getFlowsFile, type StateUsagesAnswer } from './lib/stateUsages';
 
 /** Root directory of the adapter. The compiled sources are located in `<adapterRootDir>/build` */
 const adapterRootDir = normalize(`${__dirname}/..`);
@@ -919,16 +919,22 @@ class NodeRed extends Adapter {
 
     /**
      * Where the flows use states and objects, the answer to `getStateUsages`. The source is the flows file that the
-     * running Node-RED reads and writes, the same one that is copied into the object `flows`.
+     * running Node-RED reads and writes: `flows.json`, which is copied into the object `flows`, or the flow file of
+     * the active project. It is looked up on every request, as the project can be changed in the editor.
      *
      * @param message `{ids?, lang?}`: only the usages of these IDs; the language of the places
      */
     async getStateUsages(message: unknown): Promise<StateUsagesAnswer> {
         const { ids, lang } = (message && typeof message === 'object' ? message : {}) as Record<string, unknown>;
         try {
+            const flows = await getFlowsFile(this.userDataDir, this.config.projectsEnabled === true);
+            this.log.debug(
+                `State usages from ${flows.file || 'no flows file'}${flows.project ? ` (project "${flows.project}")` : ''}`,
+            );
             const usages = collectStateUsages({
-                usages: await this.usageCache.get(join(this.userDataDir, 'flows.json'), this.namespace),
+                usages: flows.file ? await this.usageCache.get(flows.file, this.namespace) : [],
                 namespace: this.namespace,
+                project: flows.project,
                 ids: Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string' && !!id) : undefined,
                 lang: typeof lang === 'string' && lang ? (lang as ioBroker.Languages) : undefined,
             });

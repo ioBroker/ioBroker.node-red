@@ -4,12 +4,14 @@
  * defined here, as the published `@iobroker/types` may not have them yet). admin shows it in the object browser and
  * warns with it before an object is deleted.
  *
- * The flows are the file `flows.json` in the user directory of Node-RED (`iobroker-data/node-red` or
- * `node-red.<instance>`), which the running Node-RED reads and writes and the adapter copies into the object
- * `node-red.<instance>.flows`. The nodes of this adapter (nodes/ioBroker.js) name their ID in `topic`; it is derived
- * here exactly as the nodes do at runtime. A node without a topic uses `msg.topic`, whose ID is not known.
+ * The flows are the file the running Node-RED reads and writes (see {@link getFlowsFile}): `flows.json` in the user
+ * directory of Node-RED (`iobroker-data/node-red` or `node-red.<instance>`), which the adapter copies into the object
+ * `node-red.<instance>.flows`, or with the projects feature the flow file of the active project. The nodes of this
+ * adapter (nodes/ioBroker.js) name their ID in `topic`; it is derived here exactly as the nodes do at runtime. A node
+ * without a topic uses `msg.topic`, whose ID is not known.
  */
 import { readFile, stat } from 'node:fs/promises';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 
 /** `read`: the value is read or shown, `write`: it is written or controlled, `trigger`: its change starts something */
 export type StateUsageAccess = 'read' | 'write' | 'trigger';
@@ -279,6 +281,8 @@ export interface CollectOptions {
     usages: FlowUsage[];
     /** The namespace of the instance, e.g. `node-red.0` */
     namespace: string;
+    /** The flows are those of this project, not those of `flows.json` that the object `<namespace>.flows` holds */
+    project?: string;
     /** Only the usages of these IDs, including the patterns that match one of them */
     ids?: string[];
     lang?: ioBroker.Languages;
@@ -290,7 +294,7 @@ export interface CollectOptions {
  * @param options the usages and the request
  */
 export function collectStateUsages(options: CollectOptions): StateUsage[] {
-    const { usages, namespace, ids, lang } = options;
+    const { usages, namespace, project, ids, lang } = options;
     const wanted = ids?.length ? new Set(ids) : null;
     const regExps = new Map<string, RegExp | null>();
     const matches = (id: string, pattern?: boolean): boolean => {
@@ -334,7 +338,8 @@ export function collectStateUsages(options: CollectOptions): StateUsage[] {
             ...(usage.pattern ? { pattern: true } : {}),
             access: usage.access,
             where,
-            objectId: `${namespace}.flows`,
+            // the flows of a project are in no object
+            ...(project ? {} : { objectId: `${namespace}.flows` }),
             // the editor selects the node of `#node/<id>` once it has loaded the flows
             link: `${EDITOR_LINK}#node/${node.id}`,
         };
@@ -344,6 +349,72 @@ export function collectStateUsages(options: CollectOptions): StateUsage[] {
         result.push(item);
     }
     return result;
+}
+
+/** The flows file that Node-RED runs, see {@link getFlowsFile} */
+export interface FlowsFile {
+    /** The path; null if the active project names no flow file that can be used, so that no flows run */
+    file: string | null;
+    /** The name of the active project, if the file is the one of the project */
+    project?: string;
+}
+
+/** The parsed content of a JSON file with an object; undefined if it is missing, broken or no object */
+async function readJsonObject(file: string): Promise<Record<string, unknown> | undefined> {
+    try {
+        return asObject(JSON.parse(await readFile(file, 'utf8')));
+    } catch {
+        return undefined;
+    }
+}
+
+function asObject(value: unknown): Record<string, unknown> | undefined {
+    return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+}
+
+/** `path` is in the directory `dir` (and not `dir` itself) */
+function isInside(dir: string, path: string): boolean {
+    const rel = relative(dir, path);
+    return !!rel && !rel.startsWith('..') && !isAbsolute(rel);
+}
+
+/**
+ * The flows file the running Node-RED uses, found as Node-RED finds it (storage/localfilesystem of `@node-red/runtime`):
+ * `flows.json` in its user directory (`flowFile` in settings.js), or, with the projects feature enabled, the flow file
+ * of the active project. Node-RED keeps the active project in `.config.projects.json` of the user directory, the
+ * `package.json` of the project names the flow file. Not seen here: Node-RED turns the projects feature off by itself
+ * if it finds no git 2, and runs `flows.json` then.
+ *
+ * @param userDir the user directory of Node-RED, e.g. `iobroker-data/node-red`
+ * @param projectsEnabled the projects feature is enabled in the instance (`editorTheme.projects.enabled`)
+ */
+export async function getFlowsFile(userDir: string, projectsEnabled: boolean): Promise<FlowsFile> {
+    const flowsJson: FlowsFile = { file: join(userDir, 'flows.json') };
+    if (!projectsEnabled) {
+        return flowsJson;
+    }
+    const settings = await readJsonObject(join(userDir, '.config.projects.json'));
+    const project = settings?.activeProject;
+    if (typeof project !== 'string' || !project) {
+        // no active project: Node-RED runs flows.json
+        return flowsJson;
+    }
+    const projectsDir = resolve(userDir, 'projects');
+    const projectDir = resolve(projectsDir, project);
+    if (!isInside(projectsDir, projectDir)) {
+        return { file: null, project };
+    }
+    // the project files may be in a sub directory of the repository
+    const rootPath = asObject(asObject(settings?.projects)?.[project])?.rootPath;
+    const root = typeof rootPath === 'string' ? rootPath : '';
+    const pkg = await readJsonObject(join(projectDir, root, 'package.json'));
+    const flowFile = asObject(asObject(pkg?.['node-red'])?.settings)?.flowFile;
+    if (typeof flowFile !== 'string' || !flowFile) {
+        // Node-RED does not start the flows of a project without package.json or flow file
+        return { file: null, project };
+    }
+    const file = join(projectDir, root, flowFile);
+    return isInside(projectDir, file) ? { file, project } : { file: null, project };
 }
 
 /** The analysis of the flows file, kept until the file changes */
