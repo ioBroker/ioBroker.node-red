@@ -38,7 +38,7 @@
     "node-red-contrib-os": "^0.2.1"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/adapter-core": "^3.5.0",
     "bcrypt": "^6.0.0",
     "node-red": "^5.0.8",
     "node-red-contrib-aggregator": "^2.0.0",
