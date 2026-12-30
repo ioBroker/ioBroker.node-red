@@ -62,7 +62,7 @@
     "@tsconfig/node22": "^22.0.8",
     "@types/bcrypt": "^6.0.0",
     "@types/node": "^22.20.8",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "bugs": {
     "url": "https://github.com/ioBroker/ioBroker.node-red/issues"
