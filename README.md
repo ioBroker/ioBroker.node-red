@@ -36,6 +36,9 @@ Instantiate the server with Node-RED
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
+
 ### 7.1.3 (2026-12-18)
 * (@GermanBluefox) With the projects feature, admin shows the state usages of the flows of the active project
 
