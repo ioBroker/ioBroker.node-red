@@ -147,7 +147,7 @@
                 "_backupWarningPallet": {
                     "hidden": "!data.palletmanagerEnabled",
                     "type": "staticText",
-                    "text": "Backups will not contain any modules installed via Palette Manager!",
+                    "text": "Backups will not contain any modules installed via palletmanager!",
                     "style": {
                         "backgroundColor": "#a83232",
                         "borderRadius": "10px",
@@ -229,19 +229,7 @@
                     "variant": "outlined",
                     "icon": "send",
                     "result": {
-                        "success": {
-                            "en": "Successfully updated",
-                            "de": "Erfolgreich aktualisiert",
-                            "ru": "Успешно обновляется",
-                            "pt": "Atualizado com sucesso",
-                            "nl": "Succesvolle update",
-                            "fr": "Mise à jour réussie",
-                            "it": "Aggiornato con successo",
-                            "es": "Actualización exitosa",
-                            "pl": "Sukcesowo aktualizowany",
-                            "uk": "Успішно оновлено",
-                            "zh-cn": "成功更新"
-                        }
+                        "success": "Successfully updated"
                     }
                 }
             }
@@ -257,51 +245,15 @@
                     "label": "Authentication type",
                     "options": [
                         {
-                            "label": {
-                                "en": "None",
-                                "de": "Keine",
-                                "ru": "Нет",
-                                "pt": "Nenhuma",
-                                "nl": "Niets",
-                                "fr": "None",
-                                "it": "Nessuno",
-                                "es": "Ninguno",
-                                "pl": "None",
-                                "uk": "Ні",
-                                "zh-cn": "无"
-                            },
+                            "label": "None",
                             "value": "None"
                         },
                         {
-                            "label": {
-                                "en": "Simple",
-                                "de": "Einfach",
-                                "ru": "Просто",
-                                "pt": "Simples",
-                                "nl": "Simpel",
-                                "fr": "Simple",
-                                "it": "Semplice",
-                                "es": "Simple",
-                                "pl": "Prosty",
-                                "uk": "Прості",
-                                "zh-cn": "简单"
-                            },
+                            "label": "Simple",
                             "value": "Simple"
                         },
                         {
-                            "label": {
-                                "en": "Extended",
-                                "de": "Erweitert",
-                                "ru": "Расширенный",
-                                "pt": "Estendido",
-                                "nl": "Verlengd",
-                                "fr": "Extended",
-                                "it": "Esteso",
-                                "es": "Extended",
-                                "pl": "Extended",
-                                "uk": "Продовжити",
-                                "zh-cn": "参加者"
-                            },
+                            "label": "Extended",
                             "value": "Extended"
                         }
                     ],
@@ -362,19 +314,7 @@
                             "type": "text",
                             "attr": "username",
                             "width": "25%",
-                            "title": {
-                                "en": "User name",
-                                "de": "Benutzername",
-                                "ru": "Имя пользователя",
-                                "pt": "Nome do utilizador",
-                                "nl": "Noem",
-                                "fr": "Nom de l ' utilisateur",
-                                "it": "Nome utente",
-                                "es": "Nombre de usuario",
-                                "pl": "Imię User",
-                                "uk": "Ім'я користувача",
-                                "zh-cn": "使用名称"
-                            },
+                            "title": "User name",
                             "filter": true,
                             "sort": true,
                             "default": "admin"
@@ -383,19 +323,7 @@
                             "type": "password",
                             "attr": "password",
                             "width": "25%",
-                            "title": {
-                                "en": "Password",
-                                "de": "Passwort vergessen",
-                                "ru": "Пароль",
-                                "pt": "Senha",
-                                "nl": "Wachtwoord",
-                                "fr": "Mot de passe",
-                                "it": "Password",
-                                "es": "Contraseña",
-                                "pl": "Password",
-                                "uk": "Логін",
-                                "zh-cn": "护照"
-                            },
+                            "title": "Password",
                             "filter": false,
                             "sort": false,
                             "default": ""
@@ -404,19 +332,7 @@
                             "type": "chips",
                             "attr": "permissions",
                             "width": "50%",
-                            "title": {
-                                "en": "Permissions",
-                                "de": "Berechtigungen",
-                                "ru": "Разрешения",
-                                "pt": "Permissões",
-                                "nl": "Toestemming",
-                                "fr": "Permissions",
-                                "it": "Permissioni",
-                                "es": "Permisos",
-                                "pl": "Opłata",
-                                "uk": "Дозвіли",
-                                "zh-cn": "排放量"
-                            },
+                            "title": "Permissions",
                             "filter": false,
                             "sort": false
                         }
@@ -482,19 +398,7 @@
                             "type": "text",
                             "attr": "name",
                             "width": "25%",
-                            "title": {
-                                "en": "Name",
-                                "de": "Name",
-                                "ru": "Имя",
-                                "pt": "Nome",
-                                "nl": "Naam",
-                                "fr": "Nom",
-                                "it": "Nome",
-                                "es": "Nombre",
-                                "pl": "Nazwa",
-                                "uk": "Ім'я",
-                                "zh-cn": "姓名"
-                            },
+                            "title": "Name",
                             "filter": true,
                             "sort": true,
                             "default": "CUSTOM"
@@ -503,19 +407,7 @@
                             "type": "text",
                             "attr": "value",
                             "width": "75%",
-                            "title": {
-                                "en": "Value",
-                                "de": "Wert",
-                                "ru": "Значение",
-                                "pt": "Valor",
-                                "nl": "Value",
-                                "fr": "Valeur",
-                                "it": "Valore",
-                                "es": "Valor",
-                                "pl": "Value",
-                                "uk": "Ціна",
-                                "zh-cn": "价值"
-                            },
+                            "title": "Value",
                             "filter": false,
                             "sort": false,
                             "default": ""
